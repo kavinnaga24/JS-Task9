@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>JavaScript Task 9:</title>
+<style>
+    body { font-family: Arial; padding: 20px; }
+    .box { width: 200px; height: 100px; background: lightgray; margin: 10px 0; }
+</style>
+</head>
+<body>
+
+<h2>JavaScript Tasks</h2>
+<h3>Task 1:</h3>
+<button id="btn1">Click Me</button><br><br>
+<h3>Task 2:</h3>
+<div id="hoverArea" style="width:200px;height:80px;background:lightblue;">
+    Hover over me
+</div><br>
+<h3>Task 3:</h3>
+<p>Press ANY key, Enter will be detected (check console)</p>
+<h3>Task 4:</h3>
+<button id="bgBtn">Change Background</button><br><br>
+<h3>Task 5:</h3>
+<input type="password" id="passwordField">
+<button id="togglePass">Show/Hide</button><br><br>
+<h3>Task 6:</h3>
+<p id="coords">Move mouse anywhere to see coordinates.</p>
+<h3>Task 7:</h3>
+<form id="myForm">
+    <input type="text" placeholder="Type something">
+    <button>Submit Form</button>
+</form><br>
+<h3>Task 8:</h3>
+<button id="countBtn">Clicked 0 times</button><br><br>
+<h3>Task 9:</h3>
+<button id="hideBtn">Click to Disappear</button><br><br>
+<h3>Task 10:</h3>
+<button id="toggleBtn">Toggle Box</button>
+<div id="toggleBox" style="width:200px;height:80px;background:orange;"></div><br>
+
+<h3>Task 11:</h3>
+<button id="soundBtn">Play Sound</button>
+<audio id="clickSound" src="https://www.fesliyanstudios.com/play-mp3/387"></audio><br><br>
+
+<h3>Task 12:</h3>
+<div id="loader" style="display:none;">Loading...</div>
+
+<h3>Task 13:</h3>
+<img id="image" src="nature1.jpg" width="150">
+<button id="imgBtn">Change Image</button><br><br>
+
+<h3>Task 14:</h3>
+<button id="dblBtn">Double-Click Me</button><br><br>
+
+<h3>Task 15:</h3>
+<input type="text" id="enterInput" placeholder="Press Enter inside me"><br><br>
+
+<h3>Task 16:</h3>
+<div id="mouseBox" class="box">Mouse Box</div>
+<p id="mouseMsg"></p>
+
+<h3>Task 17:</h3>
+<p>Keylogger Output:</p>
+<p id="keylog"></p>
+
+<h3>Task 18:</h3>
+<p>Right-click anywhere on page for alert.</p>
+
+<h3>Task 19:</h3>
+<form id="preventForm">
+    <input type="text">
+    <button>Submit Form</button>
+</form>
+
+<h3>Task 20:</h3>
+<input type="text" id="blurField" placeholder="Blur to validate">
+<p id="blurMsg"></p>
+
+<script>
+
+document.getElementById("btn1").onclick = () => {
+    document.getElementById("btn1").innerText = "Clicked!";
+};
+
+
+document.getElementById("hoverArea").onmouseenter = () => {
+    alert("Mouse entered the area!");
+};
+
+
+document.onkeydown = (e) => {
+    if (e.key === "Enter") console.log("Enter Key Pressed!");
+};
+
+document.getElementById("bgBtn").onclick = () => {
+    document.body.style.background = "lightyellow";
+};
+
+document.getElementById("togglePass").onclick = () => {
+    let f = document.getElementById("passwordField");
+    f.type = f.type === "password" ? "text" : "password";
+};
+
+
+document.onmousemove = (e) => {
+    document.getElementById("coords").innerText = 
+        `X: ${e.clientX}, Y: ${e.clientY}`;
+};
+
+document.getElementById("myForm").onsubmit = (e) => {
+    e.preventDefault();
+    alert("Form submission prevented!");
+};
+
+let count = 0;
+document.getElementById("countBtn").onclick = () => {
+    count++;
+    document.getElementById("countBtn").innerText = `Clicked ${count} times`;
+};
+
+document.getElementById("hideBtn").onclick = function() {
+    this.style.display = "none";
+};
+
+document.getElementById("toggleBtn").onclick = () => {
+    let box = document.getElementById("toggleBox");
+    box.style.display = box.style.display === "none" ? "block" : "none";
+};
+
+document.getElementById("soundBtn").onclick = () => {
+    document.getElementById("clickSound").play();
+};
+
+window.onload = () => {
+    let loader = document.getElementById("loader");
+    loader.style.display = "block";
+    setTimeout(() => loader.style.display = "none", 2000);
+};
+
+document.getElementById("imgBtn").onclick = () => {
+    document.getElementById("image").src = "beach.jpg";
+};
+
+
+document.getElementById("dblBtn").ondblclick = () => {
+    document.body.style.background = "lightpink";
+};
+
+
+document.getElementById("enterInput").onkeydown = (e) => {
+    if (e.key === "Enter") alert("Enter pressed in input!");
+};
+
+
+document.getElementById("mouseBox").onmouseenter = () => {
+    document.getElementById("mouseMsg").innerText = "Mouse Entered Box";
+};
+document.getElementById("mouseBox").onmouseleave = () => {
+    document.getElementById("mouseMsg").innerText = "Mouse Left Box";
+};
+
+
+document.onkeypress = (e) => {
+    document.getElementById("keylog").innerText += e.key + " ";
+};
+
+document.oncontextmenu = (e) => {
+    e.preventDefault();
+    alert("Right-click detected!");
+};
+
+document.getElementById("preventForm").onsubmit = (e) => {
+    e.preventDefault();
+    alert("Form blocked!");
+};
+
+document.getElementById("blurField").onblur = () => {
+    let v = document.getElementById("blurField").value;
+    document.getElementById("blurMsg").innerText =
+        v === "" ? "Field cannot be empty!" : "Valid input";
+};
+</script>
+
+</body>
+</html>
